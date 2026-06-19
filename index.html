@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>46-YONROKU</title>
+    <link rel="stylesheet" href="./assets/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">小学生用 / 1〜6年の戻り学習 / 5教科</p>
+          <h1>46-YONROKU</h1>
+        </div>
+        <div class="topbar-actions" aria-label="表示設定">
+          <button class="icon-button" id="sizeToggle" type="button" title="文字サイズ">
+            <span aria-hidden="true">Aa</span>
+          </button>
+          <button class="icon-button" id="focusToggle" type="button" title="集中表示">
+            <span aria-hidden="true">□</span>
+          </button>
+        </div>
+      </header>
+
+      <nav class="mode-tabs" aria-label="画面">
+        <button class="tab active" type="button" data-view="study">問題</button>
+        <button class="tab" type="button" data-view="review">復習箱</button>
+        <button class="tab" type="button" data-view="record">記録</button>
+      </nav>
+
+      <main>
+        <section class="view active" id="studyView">
+          <aside class="control-panel">
+            <div class="control-group">
+              <h2>学年</h2>
+              <div class="segmented" id="gradeButtons" role="group" aria-label="学年"><button type="button" data-grade="1" class="">1年</button><button type="button" data-grade="2" class="">2年</button><button type="button" data-grade="3" class="">3年</button><button type="button" data-grade="4" class="">4年</button><button type="button" data-grade="5">5年</button><button type="button" data-grade="6" class="active">6年</button></div>
+            </div>
+
+            <div class="control-group">
+              <h2>教科</h2>
+              <div class="subject-grid" id="subjectButtons" role="group" aria-label="教科">
+      <button class="subject-button" type="button" data-subject="japanese">
+        <span class="subject-icon" aria-hidden="true">文</span>
+        <span>国語</span>
+      </button>
+    
+      <button class="subject-button active" type="button" data-subject="math">
+        <span class="subject-icon" aria-hidden="true">数</span>
+        <span>算数</span>
+      </button>
+    
+      <button class="subject-button" type="button" data-subject="science">
+        <span class="subject-icon" aria-hidden="true">理</span>
+        <span>理科</span>
+      </button>
+    
+      <button class="subject-button" type="button" data-subject="social">
+        <span class="subject-icon" aria-hidden="true">社</span>
+        <span>社会</span>
+      </button>
+    
+      <button class="subject-button" type="button" data-subject="english">
+        <span class="subject-icon" aria-hidden="true">英</span>
+        <span>英語</span>
+      </button>
+    </div>
+            </div>
+
+            <div class="control-group">
+              <h2>問題</h2>
+              <div class="problem-list" id="problemList">
+      <button class="problem-card active" type="button" data-problem-id="g6-math-speed">
+        速さ
+        <span>速さ</span>
+      </button>
+    </div>
+            </div>
+          </aside>
+
+          <section class="workspace" aria-live="polite">
+            <div class="question-band" id="questionBand">
+              <div>
+                <p class="mini-label" id="questionMeta">6年 算数 / 速さ</p>
+                <h2 id="questionText">120kmを3時間で進みました。時速は何kmですか。</h2>
+              </div>
+              <button class="secondary-button" id="pinButton" type="button">復習箱へ</button>
+            </div>
+
+            <div class="learning-grid">
+              <section class="diagram-stage" aria-label="図解">
+                <div class="stage-toolbar">
+                  <span id="diagramTitle">速さ</span>
+                  <span id="diagramKind">速さ</span>
+                </div>
+                <div id="diagramCanvas">
+    <svg viewBox="0 0 760 420" role="img" aria-label="問題の図解">
+      <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L9,3 z" fill="#18212f"></path>
+        </marker>
+        <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+          <fedropshadow dx="0" dy="6" stdDeviation="6" flood-color="#18212f" flood-opacity="0.16"></fedropshadow>
+        </filter>
+      </defs>
+      
+    <text x="380" y="56" text-anchor="middle" font-size="28" fill="#18212f" font-weight="900">道のりを時間で分ける</text>
+    <line x1="108" y1="180" x2="652" y2="180" stroke="#18212f" stroke-width="8" marker-end="url(#arrow)"></line>
+    <circle cx="108" cy="180" r="18" fill="#d8f3ef" stroke="#047c75" stroke-width="4"></circle>
+    <circle cx="652" cy="180" r="18" fill="#ffe0d8" stroke="#d9553f" stroke-width="4"></circle>
+    <text x="380" y="138" text-anchor="middle" font-size="26" font-weight="900" fill="#18212f">120km</text>
+    
+    <rect x="124" y="252" width="156" height="72" rx="8" fill="#fff1c7" stroke="#b87503" stroke-width="2" filter="url(#softShadow)"></rect>
+    <text x="202" y="282" text-anchor="middle" font-size="24" fill="#18212f" font-weight="900">3時間</text>
+    <text x="202" y="306" text-anchor="middle" font-size="18" fill="#5b6575" font-weight="700">かかった時間</text>
+  
+    
+    <rect x="482" y="252" width="156" height="72" rx="8" fill="#dff3df" stroke="#2f7d32" stroke-width="2" filter="url(#softShadow)"></rect>
+    <text x="560" y="282" text-anchor="middle" font-size="24" fill="#18212f" font-weight="900">40km</text>
+    <text x="560" y="306" text-anchor="middle" font-size="18" fill="#5b6575" font-weight="700">1時間分</text>
+  
+    <text x="380" y="376" text-anchor="middle" font-size="22" font-weight="900" fill="#5b6575">時速 = 道のり ÷ 時間</text>
+  
+    </svg>
+  </div>
+              </section>
+
+              <section class="thinking-panel" aria-label="考える手順">
+                <h2>ヒント</h2>
+                <p class="quiet-hint" id="quietHint">まずは問題文と図だけで考える</p>
+                <button class="secondary-button" id="hintButton" type="button">ヒントを見る</button>
+                <div class="hint-content hidden" id="hintContent">
+                  <div class="keyword-row" id="keywordRow"><span class="keyword">120km</span><span class="keyword">3時間</span><span class="keyword">時速</span></div>
+                  <ol class="step-list" id="stepList"><li>道のりを見る</li><li>時間を見る</li><li>道のり÷時間で1時間分を求める</li></ol>
+                </div>
+                <div class="reframe-box hidden" id="reframeBox"></div>
+              </section>
+            </div>
+
+            <div class="support-grid">
+              <section class="answer-panel">
+                <h2>答え</h2>
+                <textarea id="answerInput" rows="3" placeholder="ここに書く"></textarea>
+                <div class="answer-actions">
+                  <button class="primary-button" id="showAnswerButton" type="button">答えと解説</button>
+                  <button class="success-button" id="solvedButton" type="button">答え合わせ・次へ</button>
+                  <button class="warn-button" id="retryButton" type="button">もう一回</button>
+                </div>
+                <p class="praise-toast hidden" id="praiseToast"></p>
+                <p class="model-answer hidden" id="modelAnswer"></p>
+              </section>
+
+              <section class="memory-panel hidden" id="memoryPanel">
+                <h2>覚える絵</h2>
+                <div id="memoryCards" class="memory-cards">
+      <div class="memory-card">
+        <div class="memory-icon" aria-hidden="true">道</div>
+        <div>
+          <strong>道のり</strong>
+          <span>進んだ長さ</span>
+        </div>
+      </div>
+    
+      <div class="memory-card">
+        <div class="memory-icon" aria-hidden="true">時</div>
+        <div>
+          <strong>時間</strong>
+          <span>かかった時間</span>
+        </div>
+      </div>
+    </div>
+              </section>
+            </div>
+
+            <section class="custom-panel">
+              <div class="custom-heading">
+                <h2>自分の問題</h2>
+                <button class="secondary-button" id="customVisualizeButton" type="button">図解する</button>
+              </div>
+              <textarea id="customInput" rows="4" placeholder="学校の問題をここに入力"></textarea>
+            </section>
+          </section>
+        </section>
+
+        <section class="view" id="reviewView">
+          <section class="review-layout">
+            <div class="review-summary">
+              <h2>復習箱</h2>
+              <p id="reviewSummaryText">今日 0問 / もう一回 0問 / 全部 2問</p>
+              <div class="review-filters" role="group" aria-label="復習フィルター">
+                <button class="chip active" type="button" data-review-filter="due">今日</button>
+                <button class="chip" type="button" data-review-filter="retry">もう一回</button>
+                <button class="chip" type="button" data-review-filter="all">ぜんぶ</button>
+              </div>
+            </div>
+            <div class="review-list" id="reviewList"><div class="empty-state">問題を解くとここに残ります</div></div>
+          </section>
+        </section>
+
+        <section class="view" id="recordView">
+          <section class="record-layout">
+            <div class="record-main">
+              <h2>記録</h2>
+              <div class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <span>復習箱</span>
+        <strong>2</strong>
+      </div>
+    
+      <div class="stat-card">
+        <span>できた</span>
+        <strong>2</strong>
+      </div>
+    
+      <div class="stat-card">
+        <span>もう一回</span>
+        <strong>0</strong>
+      </div>
+    
+      <div class="stat-card">
+        <span>得意</span>
+        <strong>0</strong>
+      </div>
+    </div>
+              <div class="timeline" id="historyList">
+            <div class="history-item">
+              <strong>できた: 文章を組み立てる</strong>
+              <span>6/18 09:34 / 4年 国語</span>
+            </div>
+          
+            <div class="history-item">
+              <strong>できた: 時計を読む</strong>
+              <span>6/18 09:33 / 4年 算数</span>
+            </div>
+          </div>
+            </div>
+            <div class="record-side">
+              <h2>先生メモ</h2>
+              <textarea id="teacherNote" rows="12" placeholder="気づいたこと"></textarea>
+            </div>
+          </section>
+        </section>
+      </main>
+
+    </div>
+
+    <script src="./assets/app.js"></script>
+  
+
+</body></html>
